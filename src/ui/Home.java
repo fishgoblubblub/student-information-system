@@ -1949,6 +1949,10 @@ public class Home extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Address line 2 is missing");
             return false;
         }
+        if(imagePath == null){
+            JOptionPane.showMessageDialog(this, "Please add your image");
+            return false;
+        }
         return true;
     }
     
