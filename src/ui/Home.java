@@ -2060,6 +2060,7 @@ public class Home extends javax.swing.JFrame {
             String mother = jTextField6.getText();
             String address1 = jTextField7.getText();
             String address2 = jTextField8.getText();
+            student.insert(id, name, date, gender, email, phone, father, mother, address1, address2, imagePath);
         }
     }//GEN-LAST:event_jButton4ActionPerformed
 
