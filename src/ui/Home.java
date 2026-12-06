@@ -1889,26 +1889,28 @@ public class Home extends javax.swing.JFrame {
 
     // Runs once when the window is created (called from the constructor).
     public void init(){
-        // Fill the student table with every student from the database.
+        // Fills the student table with every student from the database.
         tableViewStudent();
         // Show the next available student ID in the "Student ID" box (jTextField1).
         // String.valueOf converts the int to text, because a text box only holds text.
         jTextField1.setText(String.valueOf(student.getMax()));
     }
     
-    // Loads all students into jTable1
+    // Loads all student infos into jTable1.
     private void tableViewStudent(){
         student.getStudentValue(jTable1, "");
-        model = (DefaultTableModel) jTable1.getModel();
         jTable1.setRowHeight(40);
         jTable1.setShowGrid(true);
         jTable1.setGridColor(Color.black);
         jTable1.setBackground(Color.white);
     }
     
+    // Empties the form so it is ready for a new student.
     private void clearStudent(){
-        jTextField1.setText(String.valueOf(student.getMax()));
-        jTextField1.setText(null);
+        // Puts the next ID in the box
+        jTextField1.setText(String.valueOf(student.getMax())); 
+        // setText(null) empties a text box. These clear: ID, name, email, phone, father,
+        // mother, address line 1, address line 2.
         jTextField2.setText(null);
         jTextField3.setText(null);
         jTextField4.setText(null);
@@ -1916,27 +1918,37 @@ public class Home extends javax.swing.JFrame {
         jTextField6.setText(null);
         jTextField7.setText(null);
         jTextField8.setText(null);
-        jDateChooser1.setDate(null);
-        jComboBox1.setSelectedIndex(0);
-        jLabelImage.setIcon(null);
-        jTable1.clearSelection();
-        imagePath = null;
+        jDateChooser1.setDate(null);    // Clear the date picker.
+        jComboBox1.setSelectedIndex(0); // Set the gender dropdown back to its first item ("Male").
+        jLabelImage.setIcon(null);      // Remove the picture from the image label.
+        jTable1.clearSelection();       // Un-highlight any selected row in the table.
+        imagePath = null;               // Forget the chosen picture path.
     }
     
-    public boolean isEmptyStudent(){
+    // Returns TRUE when everything is filled in correctly.
+    // Returns FALSE (after showing an error pop-up) when something is wrong or missing.
+    // It checks the fields one by one and stops at the first problem.
+    public boolean isStudentInputValid(){
+        // Retrieves the text from jTextField2(name box) and checks whether it is empty
+        // isEmpty() is true when the text has zero characters.
         if(jTextField2.getText().isEmpty()){
+            // "this" = this window, so the pop-up appears on top of it.
             JOptionPane.showMessageDialog(this, "Student name is missing");
-            return false;
+            return false; 
         } 
         if(jDateChooser1.getDate()==null){
             JOptionPane.showMessageDialog(this, "Student date of birth is missing");
             return false;
-        } 
+        }
+        // compareTo returns a number above 0 when the chosen date is AFTER today's date
+        // (new Date() = right now).
         if(jDateChooser1.getDate().compareTo(new Date())>0){
             JOptionPane.showMessageDialog(this, "No student from the future are allowed");
             return false;
         } 
         
+        // Minimum age check. Calendar.getInstance() = today; add(YEAR, -5) moves it back
+        // 5 years. If the birth date is AFTER that, the student is under 5 yrs old.
         Calendar calAfter = Calendar.getInstance();
         calAfter.add(Calendar.YEAR, -5);
         if (jDateChooser1.getDate().after(calAfter.getTime())) {
@@ -1944,6 +1956,7 @@ public class Home extends javax.swing.JFrame {
             return false;
         }
         
+        // Maximum age check. Go back 100 years; a birth date BEFORE that is not allowed.
         Calendar calBefore = Calendar.getInstance();
         calBefore.add(Calendar.YEAR, -100);
         if (jDateChooser1.getDate().before(calBefore.getTime())) {
@@ -1954,6 +1967,15 @@ public class Home extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Student email address is missing");
             return false;
         } 
+        // Email format check using regex
+        // ^     start of text
+        // .+    one or more of any character
+        // @     a literal @ sign
+        // .+    one or more characters (the domain name)
+        // \\.   a literal dot (written \\ because Java strings need a double backslash)
+        // .+    one or more of any character (like "com")
+        // $     end of text
+        // So "a@b.com" passes and "abc" fails. The "!" reverses it: "if it does NOT match".
         if(!jTextField3.getText().matches("^.+@.+\\..+$")){
             JOptionPane.showMessageDialog(this, "Invalid email address");
             return false;
@@ -1961,7 +1983,8 @@ public class Home extends javax.swing.JFrame {
         if(jTextField4.getText().isEmpty()){
             JOptionPane.showMessageDialog(this, "Student phone number is missing");
             return false;
-        } 
+        }
+        // Phone number must be shorter than 15 characters.
         if(jTextField4.getText().length()>=15){
             JOptionPane.showMessageDialog(this, "Student phone number is too long");
             return false;
@@ -1986,7 +2009,7 @@ public class Home extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Please add your image");
             return false;
         }
-        return true;
+        return true; // Every check passed, so the form is valid.
     }
     
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -2037,6 +2060,7 @@ public class Home extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField23ActionPerformed
 
+    // "Logout" button on the first tab (Student Info).
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
         int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a==0){
@@ -2044,13 +2068,18 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton9ActionPerformed
 
+    // "Logout" button on the second tab (Course).
     private void jButton18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton18ActionPerformed
+        // Show a Yes/No question box. The method returns a number for the button clicked:
+        // YES = 0, NO = 1, closed with the X = -1. "Select" is the box's title bar text.
         int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a==0){
+            // dispose() closes this window.
             this.dispose();
         }
     }//GEN-LAST:event_jButton18ActionPerformed
 
+    // "Logout" button on the third tab (Score).
     private void jButton27ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton27ActionPerformed
         int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a==0){
@@ -2058,6 +2087,7 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton27ActionPerformed
 
+    // "Logout" button on the fourth tab (Marks Sheet).
     private void jButton36ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton36ActionPerformed
         int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a==0){
@@ -2065,13 +2095,20 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton36ActionPerformed
 
+    // Executes repeatedly while the mouse is dragged over the title panel (jPanel2).
+    // This panel acts as the drag handle for moving the window.
     private void jPanel2MouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MouseDragged
+        // Gets the mouse position on the whole SCREEN.
         int x = evt.getXOnScreen();
         int y = evt.getYOnScreen();
+        // Moves the window so the spot you grabbed stays under the cursor:
+        // screen position minus the grab offset saved in mousePressed.
         this.setLocation(x- xx, y-xy);
     }//GEN-LAST:event_jPanel2MouseDragged
 
+    // Executes once when the mouse button is pressed down on the title panel.
     private void jPanel2MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel2MousePressed
+        // Saves where inside the panel the mouse was pressed (relative to the panel's corner).
         xx = evt.getX();
         xy = evt.getY();
     }//GEN-LAST:event_jPanel2MousePressed
@@ -2080,18 +2117,29 @@ public class Home extends javax.swing.JFrame {
         
     }//GEN-LAST:event_formWindowOpened
 
+    // Clear button: empties the form.
     private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
         clearStudent();
     }//GEN-LAST:event_jButton8ActionPerformed
 
+    // Add New button: validates the form, checks for duplicates, saves the student, 
+    // then refreshes the table.
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        if(isEmptyStudent()){
+        // Checls of all the fields are valid (isStudentInputValid() returns true when they are)
+        if(isStudentInputValid()){
+            // Checks if the email NOT already used.
             if(!student.doesEmailExist(jTextField3.getText())){
+                // Checks if the phone number NOT already used.
                 if (!student.doesPhoneExist(jTextField4.getText())) {
+                    // Get the ID for this new student.
                     int id = student.getMax();
+                    // Gets the text from each box into variables.
                     String name = jTextField2.getText();
+                    // Turn the picked Date into text like "2010-05-31", the format MySQL's
+                    // DATE type expects (yyyy = year, MM = month, dd = day).
                     SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
                     String date = dateFormat.format(jDateChooser1.getDate());
+                    // Gets the selected dropdown item (Male/Female) as text.
                     String gender = jComboBox1.getSelectedItem().toString();
                     String email = jTextField3.getText();
                     String phone = jTextField4.getText();
@@ -2099,10 +2147,16 @@ public class Home extends javax.swing.JFrame {
                     String mother = jTextField6.getText();
                     String address1 = jTextField7.getText();
                     String address2 = jTextField8.getText();
+                    // Saves the student to the database using insert() from StudentInfo.
                     student.insert(id, name, date, gender, email, phone, father, mother, address1, address2, imagePath);
-                    jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birst", "Gender",
+                    // Replaces the table's model with a brand-new EMPTY one that has these
+                    // column headings. This wipes the old rows so they aren't duplicated. 
+                    // (null = no starting data.)
+                    jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birth", "Gender",
                         "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
+                    // Reloads every student (now including the new one) into the table.
                     student.getStudentValue(jTable1, "");
+                    // Empties the form for the next entry.
                     clearStudent();
                 } else {
                     JOptionPane.showMessageDialog(this, "This phone number exists");
@@ -2113,30 +2167,49 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    // Executes every time a key is typed in the phone number box (jTextField4).
+    // This blocks anything that isn't a digit.
     private void jTextField4KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextField4KeyTyped
+        // getKeyChar() = the character typed. isDigit is true for 0-9.
         if(!Character.isDigit(evt.getKeyChar())){
+            // consume() consumes the key press, so the character never appears in the box.
             evt.consume();
         }
     }//GEN-LAST:event_jTextField4KeyTyped
 
+    // Browse button: lets the user pick a picture file for the student.
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // Creates the file-picker dialog.
         JFileChooser file = new JFileChooser();
+        // Starts in the user's home folder (e.g. C:\Users\Administrator). 
+        // "user.home" is a built-in system property holding that path.
         file.setCurrentDirectory(new File(System.getProperty("user.home")));
-        FileNameExtensionFilter filter = new FileNameExtensionFilter(".image","jpg","gif","png");
+        // A filter that only shows jpg, gif, and png files. The first value ("Image Files") is the
+        // description text; the rest are the allowed extensions.
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files","jpg","gif","png");
+        // Add the filter to the dialog's "files of type" dropdown.
         file.addChoosableFileFilter(filter);
-        int output = file.showSaveDialog(file);
+        // Returns which button the user pressed.
+        int output = file.showOpenDialog(file);
+        // APPROVE_OPTION = the user confirmed a file choice (not Cancel).
         if(output==JFileChooser.APPROVE_OPTION){
+            // Gets the file the user picked.
             File selectFile = file.getSelectedFile();
+            // Gets its full path, e.g. "C:\Users\Administrator\Pictures\photo.jpg".
             String path = selectFile.getAbsolutePath();
+            // Resizes the picture to fit the image box and display it.
             jLabelImage.setIcon(imageAdjust(path,null));
+            // Remembers the path, this is what gets saved in the database.
             imagePath = path;
         }else{
+            // User cancelled.
             JOptionPane.showMessageDialog(this, "No Image Selected");
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    // "Update" button (bugged)
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        if (isEmptyStudent()){
+        if (isStudentInputValid()){
             int id = Integer.parseInt(jTextField1.getText());
             String name = jTextField2.getText();
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -2153,43 +2226,77 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton5ActionPerformed
 
+    // Executes when a row in the student table is clicked. This then copies that row's values back into
+    // the form boxes so the student selected can be viewed or edited.
     private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
+        // Gets the table's data model.
         model = (DefaultTableModel) jTable1.getModel();
+        // Determines which row was clicked. (0 = first row).
         rowIndex = jTable1.getSelectedRow();
+        // Here, setText() replaces the text shown in a text field.
+        // getValueAt(row, column) reads ONE cell of the table and gets the value at the selected row and column.
+        // Columns are numbered from 0 in the same order as the table headings: 0 = Student ID, 1 = Student Name etc..
         jTextField1.setText(model.getValueAt(rowIndex, 0).toString());
         jTextField2.setText(model.getValueAt(rowIndex, 1).toString());
         try {
+            // Turns the date text from column 2 (like "2007-10-05") back into a Date object. 
+            // parse() throws ParseException if the text isn't in the expected format.
             Date date = new SimpleDateFormat("yyyy-MM-dd").parse(model.getValueAt(rowIndex, 2).toString());
+            // Shows the date in the selected row in the date picker.
             jDateChooser1.setDate(date);
         } catch (ParseException ex) {
             System.getLogger(Home.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+        // Gender: select "Male" (position 0) or "Female" (position 1) in the dropdown.
         String gender = model.getValueAt(rowIndex, 3).toString();
         if(gender.equals("Male")){
             jComboBox1.setSelectedIndex(0);
         }else{
             jComboBox1.setSelectedIndex(1);
         }
+        // For Email, phone, father, mother, address line 1, address line 2.
         jTextField3.setText(model.getValueAt(rowIndex, 4).toString());
         jTextField4.setText(model.getValueAt(rowIndex, 5).toString());
         jTextField5.setText(model.getValueAt(rowIndex, 6).toString());
         jTextField6.setText(model.getValueAt(rowIndex, 7).toString());
         jTextField7.setText(model.getValueAt(rowIndex, 8).toString());
         jTextField8.setText(model.getValueAt(rowIndex, 9).toString());
+        // Column 10 stores the picture's FILE PATH (e.g. C:\Users\Me\Pictures\a.jpg),
+        // not the picture itself. 
         String path = model.getValueAt(rowIndex, 10).toString();
         imagePath = path;
-        jLabelImage.setIcon(imageAdjust(path,null)); // get image path and called imageAdjust method to convert path to imageIcon
+        // imageAdjust() loads the picture from that path and resizes it to fit the image box
+        // (jLabelImage). setIcon() then displays it. The second argument, null, means
+        // "no raw picture bytes", so it loads from the file path instead.
+        // If the file has been moved or deleted, the box just shows nothing.
+        jLabelImage.setIcon(imageAdjust(path,null)); // gets image path and calls imageAdjust method to convert path to imageIcon
     }//GEN-LAST:event_jTable1MouseClicked
     
+    // Loads a picture and shrinks/stretches it to exactly fit the image box (jLabelImage).
+    // path = file path of the picture, or null if you have raw image bytes instead
+    // pic  = the picture as raw bytes (used only when path is null)
+    // An image file is made up of data that a computer can read. Java can represent that data as an array of bytes.
     private ImageIcon imageAdjust(String path, byte[] pic){
+        // ImageIcon is a Java class used to hold an image so it can be displayed in Swing components, such as a JLabel or JButton.
+        // null means that it currently has no image assigned to it.
         ImageIcon myImage = null;
+        // Checks whether an image file path was provided.
         if(path != null){
+            // If the path is not null, Java loads the image using its file location.
             myImage = new ImageIcon(path);
         }else{
+            // Creates an ImageIcon using the image data stored in pic.
+            // This is used when the image comes from MySQL database instead of directly from a file.
             myImage = new ImageIcon(pic);
         }
+        // Gets the actual image stored inside myImage.
         Image img = myImage.getImage();
+        // Resizes the original image to match the width and height of jLabelImage.
+        // Image.SCALE_SMOOTH Tells Java to resize the image smoothly to maintain better visual quality.
+        // getScaledInstance() creates a resized version of the original image.
         Image newImage = img.getScaledInstance(jLabelImage.getWidth(), jLabelImage.getHeight(), Image.SCALE_SMOOTH);
+        // After resizing, the image is still an Image object. 
+        // This converts it back into an ImageIcon so it can be displayed by Swing components such as JLabel.
         ImageIcon icon = new ImageIcon(newImage);
         return icon;
     }
