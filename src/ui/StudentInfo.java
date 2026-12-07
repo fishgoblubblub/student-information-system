@@ -123,15 +123,31 @@ public class StudentInfo {
         return false;
     }
     
+    // Checks if a student ID already exists.
+    public boolean doesIDExist(int id){
+        try {
+            ps = con.prepareStatement("select * from student where id = ?");
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            
+            if(rs.next()){
+                return true;
+            }
+        } catch (SQLException ex) {
+            System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return false;
+    }
+    
     // Retrieves all values from the database and loads students into the on-screen table.
     // Parameter table       - the JTable to fill (jTable1 in Home.java)
     // Parameter searchValue - text to search for. Pass "" to get every student info
     public void getStudentValue(JTable table, String searchValue){
-        // "concat(name, email, phone)" Glues each student's name, email, and phone number together into 
-        // one combined string so a single search box can check all three fields at once.
+        // "concat(id, name, email, phone)" Glues each student's id, name, email, and phone number together into 
+        // one combined string so a single search box can check all four fields at once.
         // "like ?" checks whether it contains the search text. 
         // "order by id desc" sorts so the newest (highest ID) student is at the top.
-        String sql = "select * from student where concat(name,email,phone) like ? order by id desc";
+        String sql = "select * from student where concat(id, name,email,phone) like ? order by id desc";
         try {
             // Sends the sql string to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
@@ -167,6 +183,48 @@ public class StudentInfo {
             }
         } catch (SQLException ex) {
             System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    //Updates Student Value
+    public void update(int id, String sname, String date, String gender, String email,
+            String phone, String father, String mother, String address1, String address2, String imagePath){
+        String sql = "update student set name=?,date_of_birth=?,gender=?,email=?,phone=?,"
+                + "father_name=?, mother_name=?,address1=?, address2=?,image_path=? where id=?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, sname);
+            ps.setString(2, date);
+            ps.setString(3, gender);
+            ps.setString(4, email);
+            ps.setString(5, phone);
+            ps.setString(6, father);
+            ps.setString(7, mother);
+            ps.setString(8, address1);
+            ps.setString(9, address2);
+            ps.setString(10, imagePath);
+            ps.setInt(11, id);
+            
+            if(ps.executeUpdate()>0){
+                JOptionPane.showMessageDialog(null, "Student data updated successfully");
+            }
+        } catch (SQLException ex) {
+            System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    
+    // Deletes student data
+    public void delete(int id){
+        int confirmDelete = JOptionPane.showConfirmDialog(null, "Student's courses and grades will also be deleted", "Student Delete", JOptionPane.OK_CANCEL_OPTION);
+        if(confirmDelete == JOptionPane.OK_OPTION){
+            try {
+                ps = con.prepareStatement("delete from student where id = ?");
+                ps.setInt(1, id);
+                if(ps.executeUpdate()>0){
+                    JOptionPane.showMessageDialog(null, "Student data deleted successfully");
+                }
+            } catch (SQLException ex) {
+                System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
         }
     }
 }

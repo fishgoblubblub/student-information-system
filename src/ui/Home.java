@@ -6,7 +6,9 @@ package ui;
 
 import java.awt.Color;
 import java.awt.Image;
+import java.awt.print.PrinterException;
 import java.io.File;
+import java.text.MessageFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -14,6 +16,7 @@ import java.util.Date;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.*;
 
@@ -510,12 +513,22 @@ public class Home extends javax.swing.JFrame {
         jButton2.setForeground(new java.awt.Color(0, 0, 0));
         jButton2.setText("Search");
         jButton2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jButton3.setBackground(new java.awt.Color(153, 255, 204));
         jButton3.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jButton3.setForeground(new java.awt.Color(0, 0, 0));
         jButton3.setText("Refresh");
         jButton3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -618,12 +631,22 @@ public class Home extends javax.swing.JFrame {
         jButton6.setForeground(new java.awt.Color(0, 0, 0));
         jButton6.setText("Delete");
         jButton6.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
 
         jButton7.setBackground(new java.awt.Color(153, 255, 204));
         jButton7.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jButton7.setForeground(new java.awt.Color(0, 0, 0));
         jButton7.setText("Print");
         jButton7.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton7ActionPerformed(evt);
+            }
+        });
 
         jButton8.setBackground(new java.awt.Color(153, 255, 204));
         jButton8.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
@@ -1116,7 +1139,7 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jTabbedPane1.addTab("Course", jPanel11);
+        jTabbedPane1.addTab("Courses", jPanel11);
 
         jPanel19.setBackground(new java.awt.Color(153, 255, 204));
 
@@ -1622,7 +1645,7 @@ public class Home extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jTabbedPane1.addTab("Score", jPanel19);
+        jTabbedPane1.addTab("Grades", jPanel19);
 
         jPanel27.setBackground(new java.awt.Color(153, 255, 204));
 
@@ -1905,6 +1928,7 @@ public class Home extends javax.swing.JFrame {
         jTable1.setBackground(Color.white);
     }
     
+    // Clear button for Student Info tab
     // Empties the form so it is ready for a new student.
     private void clearStudent(){
         // Puts the next ID in the box
@@ -1923,6 +1947,18 @@ public class Home extends javax.swing.JFrame {
         jLabelImage.setIcon(null);      // Remove the picture from the image label.
         jTable1.clearSelection();       // Un-highlight any selected row in the table.
         imagePath = null;               // Forget the chosen picture path.
+    }
+    
+    // Clear button for Courses tab
+    private void clearCourse(){
+        jTextField11.setText(null);
+        jComboBox2.setSelectedIndex(-1);
+        jComboBox5.setSelectedIndex(0);
+        jComboBox6.setSelectedIndex(0);
+        jComboBox7.setSelectedIndex(0);
+        jComboBox8.setSelectedIndex(0);
+        jComboBox9.setSelectedIndex(0);
+        jTable2.clearSelection();
     }
     
     // Returns TRUE when everything is filled in correctly.
@@ -2207,25 +2243,59 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    // "Update" button (bugged)
+    // Update button
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        if (isStudentInputValid()){
+        if (isStudentInputValid()) {
             int id = Integer.parseInt(jTextField1.getText());
-            String name = jTextField2.getText();
-            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
-            String date = dateFormat.format(jDateChooser1.getDate());
-            String gender = jComboBox1.getSelectedItem().toString();
-            String email = jTextField3.getText();
-            String phone = jTextField4.getText();
-            String father = jTextField5.getText();
-            String mother = jTextField6.getText();
-            String address1 = jTextField7.getText();
-            String address2 = jTextField8.getText();
-            student.insert(id, name, date, gender, email, phone, father, mother, address1, address2, imagePath);
-            clearStudent();
+            if (student.doesIDExist(id)) {
+                if (!check()) {
+                    String name = jTextField2.getText();
+                    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+                    String date = dateFormat.format(jDateChooser1.getDate());
+                    String gender = jComboBox1.getSelectedItem().toString();
+                    String email = jTextField3.getText();
+                    String phone = jTextField4.getText();
+                    String father = jTextField5.getText();
+                    String mother = jTextField6.getText();
+                    String address1 = jTextField7.getText();
+                    String address2 = jTextField8.getText();
+                    student.update(id, name, date, gender, email, phone, father, mother, address1, address2, imagePath);
+                    jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birth", "Gender",
+                        "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
+                    student.getStudentValue(jTable1, "");
+                    clearStudent();
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "Student ID does not exist");
+            }
         }
     }//GEN-LAST:event_jButton5ActionPerformed
 
+    public boolean check(){
+        String newEmail = jTextField3.getText();
+        String newPhone = jTextField4.getText();
+        String oldEmail = model.getValueAt(rowIndex, 4).toString();
+        String oldPhone = model.getValueAt(rowIndex, 5).toString();
+        if(newEmail.equals(oldEmail)&&newPhone.equals(oldPhone)){
+            return false;
+        }else{
+            if(!newEmail.equals(oldEmail)) {
+                boolean be = student.doesEmailExist(oldEmail);
+                if(be){
+                    JOptionPane.showMessageDialog(this, "This email already exists");
+                }
+                return be;
+            }
+            if(!newPhone.equals(oldPhone)) {
+                boolean bp = student.doesPhoneExist(oldPhone);
+                if(bp){
+                    JOptionPane.showMessageDialog(this, "This phone number already exists");
+                }
+                return bp;
+            }
+        } return false;
+    }
+    
     // Executes when a row in the student table is clicked. This then copies that row's values back into
     // the form boxes so the student selected can be viewed or edited.
     private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
@@ -2271,6 +2341,50 @@ public class Home extends javax.swing.JFrame {
         // If the file has been moved or deleted, the box just shows nothing.
         jLabelImage.setIcon(imageAdjust(path,null)); // gets image path and calls imageAdjust method to convert path to imageIcon
     }//GEN-LAST:event_jTable1MouseClicked
+
+    // Delete button
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        int id = Integer.parseInt(jTextField1.getText());
+        if(student.doesIDExist(id)){
+            student.delete(id);
+            jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birth", "Gender",
+                "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
+            student.getStudentValue(jTable1, "");
+            clearStudent();
+        }else{
+            JOptionPane.showMessageDialog(this, "Student ID does not exist");
+        }
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    // Search button 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        if(searchField.getText().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please enter a Student ID");
+        }else{
+            jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birth", "Gender",
+                "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
+            student.getStudentValue(jTable1, searchField.getText());
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    // Refresh button
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        jTable1.setModel(new DefaultTableModel(null, new Object[]{"Student ID", "Student Name", "Date of Birth", "Gender",
+            "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
+        student.getStudentValue(jTable1, "");
+        searchField.setText(null);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    // Print button
+    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        try {
+            MessageFormat header = new MessageFormat("Student Information");
+            MessageFormat footer = new MessageFormat("Page (0,number,integer)");
+            jTable1.print(JTable.PrintMode.FIT_WIDTH,header,footer);
+        } catch (PrinterException ex) {
+            System.getLogger(Home.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }//GEN-LAST:event_jButton7ActionPerformed
     
     // Loads a picture and shrinks/stretches it to exactly fit the image box (jLabelImage).
     // path = file path of the picture, or null if you have raw image bytes instead
