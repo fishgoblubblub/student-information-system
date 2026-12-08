@@ -1,4 +1,4 @@
-package ui;
+package model;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,6 +7,7 @@ import java.sql.Statement;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import storage.DBConnection;
+import ui.Home;
 
 public class Course {
     // Opens the database connection when a StudentInfo object is created.
@@ -38,7 +39,7 @@ public class Course {
             }
             // Catches any database error.
         } catch (SQLException ex) {
-            System.getLogger(ui.Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.getLogger(model.Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         return id + 1;
     }

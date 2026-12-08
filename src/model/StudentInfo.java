@@ -1,4 +1,4 @@
-package ui;
+package model;
 import storage.DBConnection;
 import java.sql.*;
 import javax.swing.JOptionPane;
