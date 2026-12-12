@@ -162,11 +162,9 @@ public class Grades {
     // Parameter table       - the JTable to fill (jTable2 in Home.java)
     // Parameter searchValue - text to search for. Pass "" to get every student info
     public void getGradesValue(JTable table, String searchValue) {
-        // "concat(id, name, email, phone)" Glues each student's id, name, email, and phone number together into 
-        // one combined string so a single search box can check all four fields at once.
         // "like ?" checks whether it contains the search text. 
         // "order by id desc" sorts so the newest (highest ID) student is at the top.
-        String sql = "select * from score where concat(id,student_id,semester)like ? order by id desc";
+        String sql = "select * from score where id like ? or student_id like ? order by id desc";
         try {
             // Sends the sql string to the database to be pre-compiled.
             ps = con.prepareStatement(sql);

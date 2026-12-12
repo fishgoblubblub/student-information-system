@@ -2471,7 +2471,7 @@ public class Home extends javax.swing.JFrame {
     // Refresh button at Grades tab
     private void jButton21ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton21ActionPerformed
         // Wipes the table by giving it a new empty model with these column headings.
-        jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1", "Score 1",
+        jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Year/Semester", "Course 1", "Score 1",
             "Course 2", "Score 2", "Course 3", "Score 3", "Course 4", "Score 4", "Course 5", "Score 5", "GWA",}));
         // Reloads the records, using whatever is currently typed in the searchField as the filter.
         grades.getGradesValue(jTable5, searchField2.getText());
@@ -2484,7 +2484,7 @@ public class Home extends javax.swing.JFrame {
         if (searchField2.getText().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Search Field is Empty");
         } else {
-            jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1", "Score 1",
+            jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Year/Semester", "Course 1", "Score 1",
                 "Course 2", "Score 2", "Course 3", "Score 3", "Course 4", "Score 4", "Course 5", "Score 5", "GWA",}));
             grades.getGradesValue(jTable5, searchField2.getText());
         }
@@ -2640,7 +2640,7 @@ public class Home extends javax.swing.JFrame {
     // Refresh button for Courses tab
     private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
         // Wipes the table by giving it a new empty model with these column headings.
-        jTable2.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1",
+        jTable2.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Year/Semester", "Course 1",
             "Course 2", "Course 3", "Course 4", "Course 5"}));
         // Reloads every course record ("" = no filter which means everything is selected).
         course.getCourseValue(jTable2, "");
@@ -2654,7 +2654,7 @@ public class Home extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Search field is empty");
         } else {
             // Wipes the table by giving it a new empty model with these column headings.
-            jTable2.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1",
+            jTable2.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Year/Semester", "Course 1",
                 "Course 2", "Course 3", "Course 4", "Course 5"}));
             course.getCourseValue(jTable2, searchField1.getText());
         }
@@ -2926,6 +2926,13 @@ public class Home extends javax.swing.JFrame {
                 "Email", "Phone Number", "Father's Name", "Mother's Name", "Address Line 1", "Address Line 2", "Image Path"}));
             student.getStudentValue(jTable1, searchField.getText());
         }
+        // Sets the width of the columns
+        jTable1.getColumnModel().getColumn(0).setPreferredWidth(70);  // Student ID
+        jTable1.getColumnModel().getColumn(1).setPreferredWidth(180); // Student Name
+        jTable1.getColumnModel().getColumn(2).setPreferredWidth(120); // Date of Birth
+        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  // Gender
+        jTable1.getColumnModel().getColumn(4).setPreferredWidth(180); // Email
+        jTable1.getColumnModel().getColumn(5).setPreferredWidth(120); // Phone
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void searchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchFieldActionPerformed

@@ -176,13 +176,14 @@ public class Course {
         // one combined string so a single search box can check all four fields at once.
         // "like ?" checks whether it contains the search text. 
         // "order by id desc" sorts so the newest (highest ID) student is at the top.
-        String sql = "select * from course where concat(id,student_id,semester)like ? order by id desc";
+        String sql = "select * from course where id like ? or student_id like ? order by id desc";
         try {
             // Sends the sql string to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
             // % is a wildcard meaning "any characters". "%abc%" = any string that contains "abc".
             // With "" as the searchValue it becomes "%%", which matches everything.
             ps.setString(1, "%" + searchValue + "%");
+            ps.setString(2, "%" + searchValue + "%");
             // Executes the search query sent earlier in the database.
             ResultSet rs = ps.executeQuery();
             // Grabs the JTable's underlying data manager (DefaultTableModel) so its rows can be modified.
