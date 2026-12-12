@@ -171,6 +171,7 @@ public class Grades {
             // % is a wildcard meaning "any characters". "%abc%" = any string that contains "abc".
             // With "" as the searchValue it becomes "%%", which matches everything.
             ps.setString(1, "%" + searchValue + "%");
+            ps.setString(2, "%" + searchValue + "%");
             // Executes the search query sent earlier in the database.
             ResultSet rs = ps.executeQuery();
             // Grabs the JTable's underlying data manager (DefaultTableModel) so its rows can be modified.
