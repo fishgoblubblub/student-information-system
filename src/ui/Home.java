@@ -639,7 +639,7 @@ public class Home extends javax.swing.JFrame {
 
         jButton4.setBackground(new java.awt.Color(0, 204, 204));
         jButton4.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(225, 255, 253));
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
         jButton4.setText("Save");
         jButton4.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jButton4.addActionListener(new java.awt.event.ActionListener() {
