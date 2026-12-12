@@ -2757,6 +2757,13 @@ public class Home extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Student ID does not exist");
         }
+        // Sets the width of the columns
+        jTable1.getColumnModel().getColumn(0).setPreferredWidth(70);  // Student ID
+        jTable1.getColumnModel().getColumn(1).setPreferredWidth(180); // Student Name
+        jTable1.getColumnModel().getColumn(2).setPreferredWidth(120); // Date of Birth
+        jTable1.getColumnModel().getColumn(3).setPreferredWidth(80);  // Gender
+        jTable1.getColumnModel().getColumn(4).setPreferredWidth(180); // Email
+        jTable1.getColumnModel().getColumn(5).setPreferredWidth(120); // Phone
     }//GEN-LAST:event_jButton6ActionPerformed
 
     // Update button of the Student Info tab
