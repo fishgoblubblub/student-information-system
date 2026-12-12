@@ -1388,11 +1388,10 @@ public class Home extends javax.swing.JFrame {
         jTextGrade5.setText("0.0");
         jTextGrade5.setPreferredSize(new java.awt.Dimension(64, 22));
 
-        jComboBox4.setBackground(new java.awt.Color(0, 0, 0));
+        jComboBox4.setBackground(new java.awt.Color(204, 204, 204));
         jComboBox4.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         jComboBox4.setForeground(new java.awt.Color(0, 0, 0));
         jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "No Year/Semester Selected", "1st Year, 1st Semester", "1st Year, 2nd Semester", "2nd Year, 1st Semester", "2nd Year, 2nd Semester", "3rd Year, 1st Semester", "3rd Year, 2nd Semester", "4th Year, 1st Semester", "4th Year, 2nd Semester" }));
-        jComboBox4.setEnabled(false);
 
         javax.swing.GroupLayout jPanel20Layout = new javax.swing.GroupLayout(jPanel20);
         jPanel20.setLayout(jPanel20Layout);
