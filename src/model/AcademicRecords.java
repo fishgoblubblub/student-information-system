@@ -16,10 +16,16 @@ public class AcademicRecords {
     // Checks if a student ID already exists.
     public boolean doesIDExist(int sid) {
         try {
+            // Prepares a query that finds every row in the "score" table (the grades table) for this student.
+            // The ? is a blank that is filled in on the next line.
             ps = con.prepareStatement("select * from score where student_id = ?");
+            // Puts the student ID into the first ? (positions start at 1).
             ps.setInt(1, sid);
+            // Runs the query. The matching rows come back in a ResultSet.
             ResultSet rs = ps.executeQuery();
 
+            // rs.next() moves to the first row and returns true if there is one,
+            // meaning this student has at least one grade record.
             if (rs.next()) {
                 return true;
             }
@@ -74,14 +80,27 @@ public class AcademicRecords {
         }
     }
 
+    // Works out the student's CGWA (Cumulative General Weighted Average).
+    // Returns 0.0 if the student has no grades or something goes wrong.
     public double getCGWA(int sid) {
+        // Starts at 0.0 so there is a value to return even if the query finds nothing.
         double cgwa = 0.0;
+        // A Statement runs plain SQL commands with no blanks to fill in.
         Statement st;
 
         try {
+            // Creates the Statement object from the connection.
             st = con.createStatement();
-            ResultSet rs = st.executeQuery("select avg(average) from score where student_id = " + sid + "");
+            // "avg(average)" avg() is an SQL function that takes the average of the "average" column
+            // "from score" from the score row
+            // "where student_id = sid" -> only this student's semesters
+            ResultSet rs = st.executeQuery("select avg(average) from score where student_id = "+sid+"");
+            // rs.next() moves to the first row and returns true if there is one. avg() always
+            // returns one row, so this is true even for a student with no scores.
             if (rs.next()) {
+                // Read column 1 as a double (decimal number).
+                // If the student has no scores, avg() returns NULL, and getDouble turns NULL
+                // into 0.0, which is why the result is 0.0 in that case.
                 cgwa = rs.getDouble(1);
             }
         } catch (SQLException ex) {

@@ -47,15 +47,24 @@ public class Grades {
         return id + 1;
     }
     
+    // Looks up the courses a student takes in a given semester (from the "course" table) and fills them into
+    // the boxes of the Grades tab, so the user only has to type the scores or grades.
+    // Returns true if the student/semester was found; otherwise shows a pop-up and returns false.
     public boolean getDetails(int sid, String sem) {
         try {
+            // Looks for the course row that matches both the student ID and the semester (two ? blanks).
             ps = con.prepareStatement("select * from course where student_id = ? and semester = ?");
             ps.setInt(1, sid);
             ps.setString(2, sem);
             ResultSet rs = ps.executeQuery();
+            // rs.next() is true when a matching row exists.
             if (rs.next()) {
+                // The next lines copy the row's values into boxes on the Home window. This works because those
+                // boxes are declared "public static" in Home, so they can be reached as Home.name.
+                // Column 2 = student ID, column 3 = semester (the dropdown picks the matching item).
                 Home.jTextField14.setText(rs.getString(2));
                 Home.jComboBox4.setSelectedItem(rs.getString(3));
+                // Here the columns are read by their name in the database instead of by number: course1 to course5.
                 Home.jTextCourse1.setText(rs.getString("course1"));
                 Home.jTextCourse2.setText(rs.getString("course2"));
                 Home.jTextCourse3.setText(rs.getString("course3"));
@@ -63,6 +72,7 @@ public class Grades {
                 Home.jTextCourse5.setText(rs.getString("course5"));
                 return true;
             } else {
+                // Nothing matched: tell the user. null = the pop-up isn't attached to any particular window.
                 JOptionPane.showMessageDialog(null, "Student ID or Semester does not exist");
             }
         } catch (SQLException ex) {
@@ -74,10 +84,12 @@ public class Grades {
     // Checks if a student ID already exists.
     public boolean doesIDExist(int id) {
         try {
+            // Asks for the score row with this ID (the ? is filled in on the next line).
             ps = con.prepareStatement("select * from score where id = ?");
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
 
+            // rs.next() is true when a matching row exists.
             if (rs.next()) {
                 return true;
             }
@@ -88,13 +100,16 @@ public class Grades {
     }
     
     // Checks whether the student id or semester exisats or not.
+    // Returns true if this student already has a score record for that semester.
     public boolean doesSidSemesterExist(int sid, String sem) {
         try {
+            // Looks for a row that matches both the student ID and the semester (two ? blanks).
             ps = con.prepareStatement("select * from score where student_id = ? and semester = ?");
             ps.setInt(1, sid);
             ps.setString(2, sem);
             ResultSet rs = ps.executeQuery();
 
+            // rs.next() is true when a matching row exists.
             if (rs.next()) {
                 return true;
             }
@@ -109,12 +124,17 @@ public class Grades {
             String course3, String course4, String course5, double score1, double score2, 
             double score3, double score4, double score5, double average) {
 
+        // 14 blanks because the score table has 14 columns, in this order:
+        // id, student_id, semester, then each course name followed by its score (5 pairs), then the average.
         String sql = "insert into score values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try {
+            // Sends the SQL command to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
             
+            // Fills each ? by its position (1 = first).
             ps.setInt(1, id);
             ps.setInt(2, sid);
+            // Each course name is saved right before its score, matching the table's column order.
             ps.setString(3, semester);
             ps.setString(4, course1);
             ps.setDouble(5, score1);
@@ -126,10 +146,11 @@ public class Grades {
             ps.setDouble(11, score4);
             ps.setString(12, course5);
             ps.setDouble(13, score5);
+            // The semester average (GWA) is the last column.
             ps.setDouble(14, average);
-
+            
+            // executeUpdate() returns how many rows were added; more than 0 means it was saved.
             if (ps.executeUpdate() > 0) {
-
                 JOptionPane.showMessageDialog(null, "Grade added successfully");
             }
         } catch (SQLException ex) {
@@ -188,11 +209,16 @@ public class Grades {
         }
     }
     
-    //Updates Grades
+    // Updates Grades
+    // Changes the five scores and the average of an existing score record. "id" says which record.
     public void update(int id, Double score1, double score2, double score3, double score4, double score5, double average) {
+        // The SQL "update" command: "set" lists the columns to change and "where id=?" limits the change to
+        // the one record with this ID. Without "where", EVERY record would be changed.
         String sql = "update score set score1=?,score2=?,score3=?,score4=?,score5=?,average=? where id=?";
         try {
+            // Sends the SQL command to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
+            // Fills each ? by position, in the same order as the columns in the SQL text command above.
             ps.setDouble(1, score1);
             ps.setDouble(2, score2);
             ps.setDouble(3, score3);
@@ -200,6 +226,7 @@ public class Grades {
             ps.setDouble(5, score5);
             ps.setDouble(6, average);
             ps.setInt(7, id);
+            // executeUpdate() returns how many rows were added; more than 0 means it was saved.
             if (ps.executeUpdate() > 0) {
                 JOptionPane.showMessageDialog(null, "Grades updated successfully");
             }

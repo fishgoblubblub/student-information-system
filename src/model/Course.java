@@ -44,6 +44,9 @@ public class Course {
         return id + 1;
     }
     
+    // Checks whether a student with this ID exists in the "student" table.
+    // If so, it also copies the ID into the Student ID box of the Course tab (Home.jTextField11).
+    // If not, it shows a "Student ID does not exist" pop-up. Returns true when the student exists.
     public boolean getID(int id){
         try {
             ps = con.prepareStatement("select * from student where id = ?");
@@ -60,16 +63,30 @@ public class Course {
         } return false;
     }
     
+    // Counts how many semesters of courses this student already has saved.
+    // Shows a pop-up when the count reaches 8 (all semesters of the 4 years are done). Returns the count.
     public int countSemester(int id) {
+        // Start at 0 so there is always a value to return, even if the query fails.
         int total = 0;
         try {
+            // count(*) is an SQL function that counts the matching rows. "as 'total'" just names
+            // that result column. "where student_id = ?" limits the count to this one student,
+            // and the ? is filled in on the next line.
             ps = con.prepareStatement("select count(*) as 'total' from course where student_id = ?");
+            // Puts the student ID into the ?
             ps.setInt(1, id);
+            // Run the query. The result comes back in a ResultSet.
             ResultSet rs = ps.executeQuery();
+            // count(*) always returns exactly one row, so this loop runs once.
             while (rs.next()) {
+                // Read column 1 as an int.
                 total = rs.getInt(1);
             }
+            // 8 semesters = 4 years x 2 semesters, the most a student can have. This pop-up tells
+            // the user why there is nothing left to add. (After this, the Courses tab leaves the
+            // Year/Semester dropdown empty.)
             if (total == 8) {
+                // null = the pop-up isn't attached to any particular window.
                 JOptionPane.showMessageDialog(null, "This student has completed all courses");
             }
         } catch (SQLException ex) {
@@ -79,12 +96,15 @@ public class Course {
     }
     
     // Checks whether the student has already taken the semester or not
+    // Returns true if this student already has a course record for that semester.
     public boolean hasTakenSemester(int sid, String semester) {
         try {
+            // Looks for a row that matches BOTH the student ID and the semester (two ? blanks).
             ps = con.prepareStatement("select * from course where student_id = ? and semester = ?");
             ps.setInt(1, sid);
             ps.setString(2, semester);
             ResultSet rs = ps.executeQuery();
+            // rs.next() is true when a matching row exists.
             if (rs.next()) {
                 return true;
             }
@@ -95,13 +115,20 @@ public class Course {
     }
     
     // Checks whether the student has already taken the course or not
+    // Parameter courseNo - the NAME of the column to look in ("course1" ... "course5").
+    // Parameter course   - the course name to look for in that column.
+    // Returns true if the student already has this course in that column.
     public boolean hasTakenCourse(int sid, String courseNo, String course) {
+        // A "?" can only stand in for a value, not a column name, so the column name is joined into the
+        // SQL text with "+" while the student ID and course are still filled in as ? blanks.
+        // (The column name comes from the program's own code, never typed in by the user.)
         String sql = "select * from course where student_id = ? and "+courseNo+" = ?";
         try {
             ps = con.prepareStatement(sql);
             ps.setInt(1, sid);
             ps.setString(2, course);
             ResultSet rs = ps.executeQuery();
+            // rs.next() is true when a matching row exists.
             if (rs.next()) {
                 return true;
             }
@@ -115,10 +142,14 @@ public class Course {
     public void insert(int id, int sid, String semester, String course1, String course2,
             String course3, String course4, String course5) {
 
+        // 8 blanks because the course table has 8 columns, in this order:
+        // id, student_id, semester, course1, course2, course3, course4, course5.
         String sql = "insert into course values(?,?,?,?,?,?,?,?)";
         try {
+            // Sends the SQL command to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
             
+            // Fills each ? by its position (1 = first). setInt is for numbers, setString is for text.
             ps.setInt(1, id);
             ps.setInt(2, sid);
             ps.setString(3, semester);
@@ -128,8 +159,8 @@ public class Course {
             ps.setString(7, course4);
             ps.setString(8, course5);
 
+            // executeUpdate() returns how many rows were added; more than 0 means it was saved.
             if (ps.executeUpdate() > 0) {
-
                 JOptionPane.showMessageDialog(null, "Course added successfully");
             }
         } catch (SQLException ex) {

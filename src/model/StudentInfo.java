@@ -108,6 +108,7 @@ public class StudentInfo {
     }
     
     // Checks if a student phone number already exists.
+    // Returns true if some student already has this phone number, false if not.
     public boolean doesPhoneExist(String phone){
         try {
             ps = con.prepareStatement("select * from student where phone = ?");
@@ -185,13 +186,20 @@ public class StudentInfo {
             System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
-    //Updates Student Value
+    
+    // Updates Student Value
+    // Changes the details of an existing student. "id" says which student; the other parameters are the new values.
     public void update(int id, String sname, String date, String gender, String email,
             String phone, String father, String mother, String address1, String address2, String imagePath){
+        // The SQL "update" command: "set" lists each column to change (name=?, email=?, ...) and
+        // "where id=?" limits the change to the one student with this ID. Without "where", every student would change.
+        // The ID is the last ?, so it is set last (11).
         String sql = "update student set name=?,date_of_birth=?,gender=?,email=?,phone=?,"
                 + "father_name=?, mother_name=?,address1=?, address2=?,image_path=? where id=?";
         try {
+            // Sends the SQL command to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
+            // Fills each ? by position, in the same order the columns appear in the SQL text above.
             ps.setString(1, sname);
             ps.setString(2, date);
             ps.setString(3, gender);
@@ -204,6 +212,7 @@ public class StudentInfo {
             ps.setString(10, imagePath);
             ps.setInt(11, id);
             
+            // executeUpdate() returns how many rows were changed; more than 0 means the update worked.
             if(ps.executeUpdate()>0){
                 JOptionPane.showMessageDialog(null, "Student data updated successfully");
             }
@@ -215,10 +224,13 @@ public class StudentInfo {
     // Deletes student data
     public void delete(int id){
         int confirmDelete = JOptionPane.showConfirmDialog(null, "Student's courses and grades will also be deleted", "Student Delete", JOptionPane.OK_CANCEL_OPTION);
+        // Only deletes if the user clicks the ok option
         if(confirmDelete == JOptionPane.OK_OPTION){
             try {
+                // Prepares the SQL "delete" command that removes the one student with this ID (filled in on the next line).
                 ps = con.prepareStatement("delete from student where id = ?");
                 ps.setInt(1, id);
+                // executeUpdate() returns how many rows were changed; more than 0 means the update worked.
                 if(ps.executeUpdate()>0){
                     JOptionPane.showMessageDialog(null, "Student data deleted successfully");
                 }
