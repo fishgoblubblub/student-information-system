@@ -154,6 +154,11 @@ public class Grades {
                 JOptionPane.showMessageDialog(null, "Grade added successfully");
             }
         } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                null,
+                "SQL Error: " + ex.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
             System.getLogger(Grades.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
@@ -230,6 +235,11 @@ public class Grades {
                 JOptionPane.showMessageDialog(null, "Grades updated successfully");
             }
         } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                null,
+                "SQL Error: " + ex.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
             System.getLogger(Grades.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }

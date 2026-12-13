@@ -179,6 +179,11 @@ public class Course {
                 JOptionPane.showMessageDialog(null, "Courses updated successfully");
             }
         } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                null,
+                "SQL Error: " + ex.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
             System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
@@ -209,6 +214,11 @@ public class Course {
                 JOptionPane.showMessageDialog(null, "Course added successfully");
             }
         } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                null,
+                "SQL Error: " + ex.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
             System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }

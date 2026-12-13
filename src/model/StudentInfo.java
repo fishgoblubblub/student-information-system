@@ -217,6 +217,11 @@ public class StudentInfo {
                 JOptionPane.showMessageDialog(null, "Student data updated successfully");
             }
         } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "SQL Error: " + ex.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
             System.getLogger(StudentInfo.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
