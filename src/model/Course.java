@@ -1,4 +1,5 @@
 package model;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -10,6 +11,7 @@ import storage.DBConnection;
 import ui.Home;
 
 public class Course {
+
     // Opens the database connection when a StudentInfo object is created.
     // Every method below uses "con" to send SQL commands.
     Connection con = DBConnection.getConnection();
@@ -43,26 +45,27 @@ public class Course {
         }
         return id + 1;
     }
-    
+
     // Checks whether a student with this ID exists in the "student" table.
     // If so, it also copies the ID into the Student ID box of the Course tab (Home.jTextField11).
     // If not, it shows a "Student ID does not exist" pop-up. Returns true when the student exists.
-    public boolean getID(int id){
+    public boolean getID(int id) {
         try {
             ps = con.prepareStatement("select * from student where id = ?");
-            ps.setInt(1,id);
+            ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
                 Home.jTextField11.setText(String.valueOf(rs.getInt(1)));
                 return true;
-            }else{
+            } else {
                 JOptionPane.showMessageDialog(null, "Student ID does not exist");
             }
         } catch (SQLException ex) {
             System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        } return false;
+        }
+        return false;
     }
-    
+
     // Counts how many semesters of courses this student already has saved.
     // Shows a pop-up when the count reaches 8 (all semesters of the 4 years are done). Returns the count.
     public int countSemester(int id) {
@@ -94,7 +97,7 @@ public class Course {
         }
         return total;
     }
-    
+
     // Checks whether the student has already taken the semester or not
     // Returns true if this student already has a course record for that semester.
     public boolean hasTakenSemester(int sid, String semester) {
@@ -113,7 +116,7 @@ public class Course {
         }
         return false;
     }
-    
+
     // Checks whether the student has already taken the course or not
     // Parameter courseNo - the NAME of the column to look in ("course1" ... "course5").
     // Parameter course   - the course name to look for in that column.
@@ -122,7 +125,7 @@ public class Course {
         // A "?" can only stand in for a value, not a column name, so the column name is joined into the
         // SQL text with "+" while the student ID and course are still filled in as ? blanks.
         // (The column name comes from the program's own code, never typed in by the user.)
-        String sql = "select * from course where student_id = ? and "+courseNo+" = ?";
+        String sql = "select * from course where student_id = ? and " + courseNo + " = ?";
         try {
             ps = con.prepareStatement(sql);
             ps.setInt(1, sid);
@@ -137,7 +140,49 @@ public class Course {
         }
         return false;
     }
-    
+
+    // Same as hasTakenCourse above, but ignores the record with ID "excludeId".
+    // Needed for Update, otherwise the record being edited would count as a duplicate of itself.
+    public boolean hasTakenCourse(int sid, String courseNo, String course, int excludeId) {
+        String sql = "select * from course where student_id = ? and " + courseNo + " = ? and id <> ?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, sid);
+            ps.setString(2, course);
+            ps.setInt(3, excludeId);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return true;
+            }
+        } catch (SQLException ex) {
+            System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return false;
+    }
+
+    // Changes the five courses of an existing course record. "id" says which record.
+    // The student and semester stay the same.
+    public void update(int id, String course1, String course2, String course3,
+            String course4, String course5) {
+        // "where id=?" limits the change to this one record.
+        String sql = "update course set course1=?, course2=?, course3=?, course4=?, course5=? where id=?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, course1);
+            ps.setString(2, course2);
+            ps.setString(3, course3);
+            ps.setString(4, course4);
+            ps.setString(5, course5);
+            ps.setInt(6, id);
+            // executeUpdate() returns how many rows changed; more than 0 means it worked.
+            if (ps.executeUpdate() > 0) {
+                JOptionPane.showMessageDialog(null, "Courses updated successfully");
+            }
+        } catch (SQLException ex) {
+            System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
     // Inserts data into course table
     public void insert(int id, int sid, String semester, String course1, String course2,
             String course3, String course4, String course5) {
@@ -148,7 +193,7 @@ public class Course {
         try {
             // Sends the SQL command to the database to be pre-compiled.
             ps = con.prepareStatement(sql);
-            
+
             // Fills each ? by its position (1 = first). setInt is for numbers, setString is for text.
             ps.setInt(1, id);
             ps.setInt(2, sid);
@@ -167,7 +212,7 @@ public class Course {
             System.getLogger(Course.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
-    
+
     // Retrieves all values from the database and loads  info into the on-screen table.
     // Parameter table       - the JTable to fill (jTable2 in Home.java)
     // Parameter searchValue - text to search for. Pass "" to get every student info

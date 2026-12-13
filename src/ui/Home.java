@@ -167,6 +167,7 @@ public class Home extends javax.swing.JFrame {
         jButton16 = new javax.swing.JButton();
         jButton17 = new javax.swing.JButton();
         jButton18 = new javax.swing.JButton();
+        jButton19 = new javax.swing.JButton();
         jPanel19 = new javax.swing.JPanel();
         jPanel20 = new javax.swing.JPanel();
         jPanel14 = new javax.swing.JPanel();
@@ -1125,12 +1126,25 @@ public class Home extends javax.swing.JFrame {
             }
         });
 
+        jButton19.setBackground(new java.awt.Color(60, 120, 203));
+        jButton19.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        jButton19.setForeground(new java.awt.Color(255, 255, 255));
+        jButton19.setText("Update");
+        jButton19.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jButton19.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton19ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
         jPanel18.setLayout(jPanel18Layout);
         jPanel18Layout.setHorizontalGroup(
             jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel18Layout.createSequentialGroup()
                 .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton19, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1143,10 +1157,12 @@ public class Home extends javax.swing.JFrame {
             .addGroup(jPanel18Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(jButton16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton13, javax.swing.GroupLayout.DEFAULT_SIZE, 47, Short.MAX_VALUE)
+                    .addComponent(jButton13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jButton18, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jButton17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jButton19, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jButton17, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(11, Short.MAX_VALUE))
         );
 
@@ -2318,7 +2334,7 @@ public class Home extends javax.swing.JFrame {
 
         // Converts the Score ID text into a number.
         int id = Integer.parseInt(jTextField13.getText());
-        
+
         // Makes sure a score record with this ID really exists in the database.
         if (!grades.doesIDExist(id)) {
             JOptionPane.showMessageDialog(this, "Select a grade record from the table first");
@@ -2389,7 +2405,7 @@ public class Home extends javax.swing.JFrame {
 
                         // Saves the grade record to the database with.
                         grades.insert(id, sid, sem, course1, course2, course3, course4, course5, score1, score2, score3, score4, score5, Double.parseDouble(nf.format(average)));
-                        
+
                         // Wipes the table (new empty model with headings), reloads all records, then empties the form.
                         jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1", "Score 1",
                             "Course 2", "Score 2", "Course 3", "Score 3", "Course 4", "Score 4", "Course 5", "Score 5", "GWA",}));
@@ -2425,7 +2441,7 @@ public class Home extends javax.swing.JFrame {
 
         // Reads the semester text from column 2 of the clicked row (Year/Semester column on the grades table).
         String sem = model.getValueAt(rowIndex, 2).toString();
-        
+
         // The dropdown (jComboBox4) is selected by position, so the switch converts the text
         // into the matching position. Position 0 is the placeholder "No Year/Semester
         // Selected", and positions 1 to 8 are the eight semesters in order.
@@ -3057,6 +3073,50 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jTextField26KeyTyped
 
+    // Update button for Course tab
+    private void jButton19ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton19ActionPerformed
+        // A record must be selected in the course table.
+        int row = jTable2.getSelectedRow();
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Select a course record from the table first");
+            return;
+        }
+
+        // Reads the record's ID, student ID and semester from the table row itself
+        int id = Integer.parseInt(jTable2.getValueAt(row, 0).toString());
+        int sid = Integer.parseInt(jTable2.getValueAt(row, 1).toString());
+        String semester = jTable2.getValueAt(row, 2).toString();
+
+        // Courses can't be changed once grades are saved for this semester.
+        if (grades.doesSidSemesterExist(sid, semester)) {
+            JOptionPane.showMessageDialog(this, "Grades already exist for this semester, so its courses can't be changed");
+            return;
+        }
+
+        // Read the five (new) courses from the dropdowns.
+        String course1 = jComboBox5.getSelectedItem().toString();
+        String course2 = jComboBox6.getSelectedItem().toString();
+        String course3 = jComboBox7.getSelectedItem().toString();
+        String course4 = jComboBox8.getSelectedItem().toString();
+        String course5 = jComboBox9.getSelectedItem().toString();
+        String[] courses = {course1, course2, course3, course4, course5};
+
+        // Makes sure none of them was taken in another record. The "id" tells it to skip this record.
+        for (int i = 0; i < 5; i++) {
+            if (course.hasTakenCourse(sid, "course" + (i + 1), courses[i], id)) {
+                JOptionPane.showMessageDialog(this, "This student has already taken the " + courses[i] + " course");
+                return;
+            }
+        }
+
+        // Saves the change, then reload the table and clear the form.
+        course.update(id, course1, course2, course3, course4, course5);
+        jTable2.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1",
+            "Course 2", "Course 3", "Course 4", "Course 5"}));
+        course.getCourseValue(jTable2, "");
+        clearCourse();
+    }//GEN-LAST:event_jButton19ActionPerformed
+
     // Used by the Update button (jButton5). When a student is edited, the email/phone are allowed to stay the same,
     // but they must not be changed to one that belongs to another student.
     // Returns TRUE when a problem was found (and shows a pop-up), FALSE when everything is fine.
@@ -3194,6 +3254,7 @@ public class Home extends javax.swing.JFrame {
     private javax.swing.JButton jButton16;
     private javax.swing.JButton jButton17;
     private javax.swing.JButton jButton18;
+    private javax.swing.JButton jButton19;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton20;
     private javax.swing.JButton jButton21;
