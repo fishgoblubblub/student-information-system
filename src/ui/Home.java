@@ -2276,7 +2276,7 @@ public class Home extends javax.swing.JFrame {
 
     // "Logout" button at Grades tab
     private void jButton27ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton27ActionPerformed
-        int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
+        int a = JOptionPane.showConfirmDialog(this, "Do you want to exit now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a == 0) {
             this.dispose();
         }
@@ -2559,7 +2559,7 @@ public class Home extends javax.swing.JFrame {
     private void jButton18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton18ActionPerformed
         // Show a Yes/No question box. The method returns a number for the button clicked:
         // YES = 0, NO = 1, closed with the X = -1. "Select" is the box's title bar text.
-        int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
+        int a = JOptionPane.showConfirmDialog(this, "Do you want to exit now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a == 0) {
             // dispose() closes this window.
             this.dispose();
@@ -2714,7 +2714,7 @@ public class Home extends javax.swing.JFrame {
 
     // "Logout" button on the first tab (Student Info).
     private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
-        int a = JOptionPane.showConfirmDialog(this, "Do you want to logout now?", "Select", JOptionPane.YES_NO_OPTION);
+        int a = JOptionPane.showConfirmDialog(this, "Do you want to exit now?", "Select", JOptionPane.YES_NO_OPTION);
         if (a == 0) {
             this.dispose();
         }
