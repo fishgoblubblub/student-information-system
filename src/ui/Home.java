@@ -2358,7 +2358,7 @@ public class Home extends javax.swing.JFrame {
         grades.update(id, score1, score2, score3, score4, score5, Double.parseDouble(nf.format(average)));
 
         // Wipes the table by giving it a new empty model with the column headings
-        jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1", "Score 1",
+        jTable5.setModel(new DefaultTableModel(null, new Object[]{"ID", "Student ID", "Semester", "Course 1", "Score 1",
             "Course 2", "Score 2", "Course 3", "Score 3", "Course 4", "Score 4", "Course 5", "Score 5", "GWA"}));
         // Reloads every record so the table shows the updated scores
         grades.getGradesValue(jTable5, "");
@@ -2407,7 +2407,7 @@ public class Home extends javax.swing.JFrame {
                         grades.insert(id, sid, sem, course1, course2, course3, course4, course5, score1, score2, score3, score4, score5, Double.parseDouble(nf.format(average)));
 
                         // Wipes the table (new empty model with headings), reloads all records, then empties the form.
-                        jTable5.setModel(new DefaultTableModel(null, new Object[]{"Course ID", "Student ID", "Semester", "Course 1", "Score 1",
+                        jTable5.setModel(new DefaultTableModel(null, new Object[]{"ID", "Student ID", "Semester", "Course 1", "Score 1",
                             "Course 2", "Score 2", "Course 3", "Score 3", "Course 4", "Score 4", "Course 5", "Score 5", "GWA",}));
                         grades.getGradesValue(jTable5, "");
                         clearGrades();
@@ -3220,28 +3220,6 @@ public class Home extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        // Java generated code - this runs the program
-        java.awt.EventQueue.invokeLater(() -> new Home().setVisible(true));
-        /* Create and display the form */
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
